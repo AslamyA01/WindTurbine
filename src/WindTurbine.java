@@ -97,7 +97,7 @@ public class WindTurbine {
             } else if (input.equals("3")) {
                 System.out.println("This data set contains " + countWindTurbines(windData) + " wind turbines.");
             } else if (input.equals("4")) {
-                System.out.println("This state with highest turbine output " + maxState(windData) + "KW.");
+                System.out.println("This state with highest number of turbines is " + maxState(windData) );
             } else if (input.equals("5")) {
                 System.out.print("filename: ");
                 String filename = keyboard.nextLine();
@@ -127,22 +127,29 @@ public class WindTurbine {
 
     public static String maxState(ArrayList<String[]> windData) {
         String state = "";
-        double cap = 0;
+        double sum = 0;
+        double sum1 = 0;
         ArrayList<String> states = new ArrayList<>();
         for (String[] row : windData.subList(1, windData.size())) {
-            String numTurbines = row[3];
-            if (state.indexOf(row[0]) != -1)
+            if (!states.contains(row[0]))
             {
                 states.add(row[0]);
             }
 
         }
-        for (int i = 0; i<windData.size();i++){
-            for (String item: states){
+        for (String item: states){
+            for (String[] row : windData.subList(1, windData.size())) {
+                if (row[0]  .equals(item)){
+                    sum1+=  Double.parseDouble(row[9]);
+                }
 
             }
+            if (sum1 > sum){
+                sum = sum1;
+                state = item;
+            }
         }
-        return (state + " " + cap);
+        return (state + " with " + sum);
 
     }
 }
