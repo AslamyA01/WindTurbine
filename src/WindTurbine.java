@@ -138,6 +138,7 @@ public class WindTurbine {
 
         }
         for (String item: states){
+            sum1 = 0;
             for (String[] row : windData.subList(1, windData.size())) {
                 if (row[0]  .equals(item)){
                     sum1+=  Double.parseDouble(row[9]);
